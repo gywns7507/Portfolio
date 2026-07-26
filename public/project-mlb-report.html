@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLB Texas Rangers Report | 김효준 포트폴리오</title>
+  <meta name="description" content="MLB Texas Rangers 2025 Report 프로젝트 상세 소개. 기대 승수와 실제 승수 차이를 분석한 팀 프로젝트입니다.">
+  <link rel="stylesheet" href="project-detail.css">
+</head>
+<body>
+  <nav class="nav" data-od-id="project-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html#projects"><span>HJOJOON KIM</span></a>
+      <div class="nav-links">
+        <a href="#overview">개요</a>
+        <a href="#decision">분석 판단</a>
+        <a href="#visuals">시각화</a>
+        <a href="#results">핵심 결과</a>
+        <a href="#limits">한계</a>
+        <a href="index.html#projects">목록</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="overview" data-od-id="mlb-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Team Project · ML Modeling · Dashboard</p>
+        <h1>MLB Texas Rangers 2025 Report</h1>
+        <p class="lead">
+          2025년 텍사스 레인저스가 피타고리안 기대 승수 90.1승에 비해 실제 81승에 그친 원인을
+          EDA, 머신러닝, 시뮬레이션, 최적화 관점에서 분석했습니다.
+        </p>
+        <div class="hero-brief" data-od-id="mlb-hero-brief">
+          <div class="hero-brief-item">
+            <div class="section-kicker">문제 정의</div>
+            <div>
+              <h3>득실차로는 더 이길 수 있었던 팀이 왜 81승에 머물렀는지 설명했습니다.</h3>
+            </div>
+          </div>
+          <div class="hero-brief-item">
+            <div class="section-kicker">해결 방향</div>
+            <div>
+              <h3>잔차를 설명하는 변수와 개선 시나리오를 함께 제시했습니다.</h3>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://monday-likes-baseball.vercel.app/" target="_blank" rel="noreferrer">대시보드</a>
+          <a class="btn" href="https://github.com/gywns7507/Final_Baseball" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn" href="index.html#projects">프로젝트 목록</a>
+        </div>
+      </div>
+      <aside class="meta-grid" data-od-id="mlb-meta" style="align-self: end; background: transparent; border: 0; border-radius: 0; box-shadow: none; gap: 0; overflow: visible;">
+        <div class="meta-row" style="grid-template-columns: 1fr; gap: 6px; padding: 14px 0; background: transparent; border-top: 1px solid oklch(100% 0 0 / 0.2);"><b>유형</b><span>4인 팀 프로젝트</span></div>
+        <div class="meta-row" style="grid-template-columns: 1fr; gap: 6px; padding: 14px 0; background: transparent; border-top: 1px solid oklch(100% 0 0 / 0.2);"><b>기간</b><span>2026.04.08 ~ 2026.05.14</span></div>
+        <div class="meta-row" style="grid-template-columns: 1fr; gap: 6px; padding: 14px 0; background: transparent; border-top: 1px solid oklch(100% 0 0 / 0.2);"><b>내 담당</b><span>팀 서기, EDA, ML 모델링, Tableau 대시보드</span></div>
+        <div class="meta-row" style="grid-template-columns: 1fr; gap: 6px; padding: 14px 0; background: transparent; border-top: 1px solid oklch(100% 0 0 / 0.2); border-bottom: 1px solid oklch(100% 0 0 / 0.2);"><b>도구</b><span>Python, Scikit-learn, XGBoost, SHAP, pybaseball, Tableau</span></div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section data-od-id="mlb-metrics">
+      <div class="wrap metric-grid">
+        <div class="metric"><strong>90.1승</strong><span>피타고리안 기대 승수</span></div>
+        <div class="metric"><strong>81승</strong><span>실제 시즌 승수</span></div>
+        <div class="metric"><strong>-9.1승</strong><span>기대 대비 괴리</span></div>
+        <div class="metric"><strong>42.0%</strong><span>1점 차 경기 승률</span></div>
+      </div>
+    </section>
+
+    <section id="decision" data-od-id="mlb-decision">
+      <div class="wrap section-head decision-head">
+        <div>
+          <div class="section-kicker">분석 판단</div>
+          <h2>잔차가 발생한 구간을 찾고, 모델 해석으로 교차 검증했습니다.</h2>
+        </div>
+        <p class="section-copy">
+          단순 순위 비교로 끝내지 않고, 시간적 누수를 줄이는 검증 방식과 모델 해석 방법을 함께 사용했습니다.
+          같은 연도 데이터가 train/test에 섞이지 않도록 Group K-Fold를 적용했습니다.
+        </p>
+      </div>
+      <div class="wrap decision-list">
+        <article class="card decision"><span class="step-number">01</span><div><h3>EDA로 단서 찾기</h3><p>월별 성적, 홈/원정, 1점 차 경기 승률, 불펜 세이브 상황을 비교해 접전 경기 운영 문제를 확인했습니다.</p></div></article>
+        <article class="card decision"><span class="step-number">02</span><div><h3>잔차 설명 모델</h3><p>2015~2024년 MLB 팀 시즌 데이터로 피타고리안 잔차 예측 모델을 만들고 Ridge, Lasso, Random Forest, XGBoost를 비교했습니다.</p></div></article>
+        <article class="card decision"><span class="step-number">03</span><div><h3>해석과 검증</h3><p>Permutation Importance와 SHAP으로 onerun_wp, rs_per_g, SV_pg, sv_pct, ERA, ir_pct의 영향을 교차 확인했습니다.</p></div></article>
+        <article class="card decision"><span class="step-number">04</span><div><h3>시나리오 최적화</h3><p>Markov Chain과 Monte Carlo Simulation으로 시즌 흐름을 재현하고 NSGA-II로 개선 시나리오를 도출했습니다.</p></div></article>
+      </div>
+    </section>
+
+    <section id="visuals" data-od-id="mlb-visuals">
+      <div class="wrap section-head decision-head">
+        <div>
+          <div class="section-kicker">시각화 근거</div>
+          <h2>기대 승수와 실제 승수의 차이를 화면으로 확인합니다.</h2>
+        </div>
+        <p class="section-copy">
+          피타고리안 기대 승수에서 출발해 잔차 원인, 변수 영향도, 개선 시나리오를 순서대로 보여주는 구조로 정리합니다.
+        </p>
+      </div>
+      <div class="wrap visual-showcase">
+        <article class="card visual-card visual-wide" data-od-id="mlb-visual-team-status">
+          <div class="visual-frame">
+            <img class="visual-image" src="assets/mlb-team-status.jpg" alt="MLB Texas Rangers 팀의 현 주소 시각화">
+          </div>
+          <div class="visual-caption">
+            <b>팀의 현 주소</b>
+            <p>시즌 성과를 먼저 요약해 기대 승수와 실제 승수 차이를 해석할 배경을 만듭니다.</p>
+          </div>
+        </article>
+        <div class="visual-grid-three">
+          <article class="card visual-card" data-od-id="mlb-visual-win-gap">
+            <div class="visual-frame">
+              <img class="visual-image" src="assets/mlb-win-gap.jpg" alt="MLB Texas Rangers 기대 승수와 실제 승수 비교 차트">
+            </div>
+            <div class="visual-caption">
+              <b>기대 승수와 실제 승수 괴리</b>
+              <p>90.1승 기대치와 실제 81승 사이의 차이를 프로젝트의 출발점으로 보여줍니다.</p>
+            </div>
+          </article>
+          <article class="card visual-card" data-od-id="mlb-visual-shap">
+            <div class="visual-frame">
+              <img class="visual-image" src="assets/mlb-shap.jpg" alt="MLB 잔차 설명 모델 SHAP 변수 중요도">
+            </div>
+            <div class="visual-caption">
+              <b>잔차를 설명한 변수</b>
+              <p>접전 운영, 불펜 안정성, 득점 생산성 등 주요 변수를 해석합니다.</p>
+            </div>
+          </article>
+          <article class="card visual-card" data-od-id="mlb-visual-scenario">
+            <div class="visual-frame">
+              <img class="visual-image" src="assets/mlb-scenario.jpg" alt="MLB 개선 시나리오 결과 비교">
+            </div>
+            <div class="visual-caption">
+              <b>개선 시나리오 비교</b>
+              <p>운영 개선안별 기대 승수 변화와 현실적인 개선 방향을 보여줍니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" data-od-id="mlb-results">
+      <div class="wrap">
+        <article class="insight">
+          <div class="section-kicker">핵심 결과</div>
+          <div class="insight-main">텍사스의 문제는 팀 전력 자체보다 접전 경기에서 승리로 연결하는 운영 효율에 있었습니다.</div>
+          <div class="evidence-grid">
+            <div class="card"><h3>접전 운영</h3><p>1점 차 경기 승률 42.0%가 리그 평균보다 낮아 실제 승수 괴리의 핵심 단서가 됐습니다.</p></div>
+            <div class="card"><h3>불펜 안정성</h3><p>세이브 관련 지표와 ERA가 잔차 설명에 반복적으로 등장해 마무리 운영 개선 필요성을 보였습니다.</p></div>
+            <div class="card"><h3>개선 방향</h3><p>Balanced 시나리오에서는 마무리 보강, 선발 피홈런 억제, 타선 생산성 개선이 현실적 대안으로 정리됐습니다.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="limits" data-od-id="mlb-limits">
+      <div class="wrap section-head">
+        <div>
+          <div class="section-kicker">한계와 개선</div>
+          <h2>스포츠 데이터의 불확실성을 한계로 분리했습니다.</h2>
+        </div>
+        <ul class="section-copy note-list">
+          <li>코로나 단축 시즌인 2020년을 제외해 학습 데이터 공백에 따른 일반화 한계가 있습니다.</li>
+          <li>훈련 범위 밖 극단적 개선 시나리오는 ML 모델의 예측 신뢰도가 낮을 수 있습니다.</li>
+          <li>Markov Chain에는 도루, 수비 시프트, 투수 교체 타이밍 같은 세부 전술이 반영되지 않았습니다.</li>
+          <li>투수 모션과 릴리스 포인트 관찰은 정성 해석에 머물러 추가 정량 검증이 필요합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-od-id="mlb-next">
+      <div class="wrap next-grid">
+        <a class="next-card" href="project-seoul-commercial.html"><span>이전 프로젝트</span><strong>서울시 상권분석</strong></a>
+        <a class="next-card" href="project-online-education.html"><span>다음 프로젝트</span><strong>온라인 교육 플랫폼 분석</strong></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">김효준 Junior Data Analyst Portfolio</div></footer>
+  <script src="project-detail.js"></script>
+</body>
+</html>
