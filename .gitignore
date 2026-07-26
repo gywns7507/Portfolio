@@ -40,3 +40,7 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# generated deployment and editor artifacts
+/site-deploy.tar.gz
+*.artifact.json
