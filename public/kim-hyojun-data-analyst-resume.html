@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김효준 | 데이터 분석가 이력서</title>
+  <meta name="description" content="김효준 데이터 분석가 이력서. 공공 데이터 운영, Python·SQL 분석, 머신러닝 및 대시보드 프로젝트 경험을 소개합니다.">
+  <style>
+    :root {
+      --paper: oklch(100% 0 0);
+      --canvas: oklch(95% 0.004 250);
+      --ink: oklch(18% 0.012 250);
+      --muted: oklch(48% 0.012 250);
+      --line: oklch(86% 0.008 250);
+      --accent: oklch(48% 0.16 250);
+      --accent-soft: oklch(96% 0.018 250);
+      --body: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      --mono: "SFMono-Regular", "Menlo", "Consolas", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 10mm 12mm 9mm;
+      background: var(--paper);
+      box-shadow: 0 18px 54px rgb(15 23 42 / 12%);
+    }
+
+    .resume-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 25mm;
+      gap: 7mm;
+      align-items: center;
+      padding-bottom: 5mm;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .name {
+      margin: 0;
+      font-size: 25pt;
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    .role {
+      margin: 2mm 0 3mm;
+      color: var(--accent);
+      font-size: 10pt;
+      line-height: 1.2;
+      font-weight: 750;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3mm 3.6mm;
+      max-width: 154mm;
+      color: var(--muted);
+      font-size: 7.25pt;
+      line-height: 1.35;
+    }
+
+    .contact a {
+      border-bottom: 0.4px solid var(--line);
+    }
+
+    .portrait {
+      width: 25mm;
+      height: 31mm;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--line);
+    }
+
+    .summary {
+      margin: 5mm 0 5.5mm;
+      padding: 3.4mm 4mm;
+      background: var(--accent-soft);
+      border-left: 1.2mm solid var(--accent);
+      font-size: 9pt;
+      line-height: 1.58;
+      font-weight: 550;
+    }
+
+    .resume-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 55mm;
+      gap: 7mm;
+    }
+
+    .side {
+      padding-left: 5mm;
+      border-left: 1px solid var(--line);
+    }
+
+    .section {
+      margin: 0 0 5mm;
+    }
+
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+      margin: 0 0 2.6mm;
+      color: var(--ink);
+      font-size: 10.2pt;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .entry {
+      break-inside: avoid;
+      margin-bottom: 3.8mm;
+    }
+
+    .entry:last-child { margin-bottom: 0; }
+
+    [data-od-id="projects-section"] .entry {
+      margin-bottom: 10mm;
+    }
+
+    [data-od-id="projects-section"] .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3mm;
+      align-items: baseline;
+      margin-bottom: 1.1mm;
+    }
+
+    .entry h3 {
+      margin: 0;
+      font-size: 9.25pt;
+      line-height: 1.3;
+      font-weight: 780;
+    }
+
+    .period {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 6.9pt;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .project-type {
+      display: inline-block;
+      margin-left: 1.4mm;
+      color: var(--accent);
+      font-size: 6.5pt;
+      font-weight: 700;
+      vertical-align: 0.4px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 3.6mm;
+    }
+
+    li {
+      margin: 0 0 0.9mm;
+      padding-left: 0.4mm;
+      color: oklch(29% 0.012 250);
+      font-size: 7.65pt;
+      line-height: 1.48;
+    }
+
+    li:last-child { margin-bottom: 0; }
+
+    li::marker { color: var(--accent); }
+
+    .metric {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.95em;
+      font-weight: 750;
+    }
+
+    .side-block {
+      break-inside: avoid;
+      margin-bottom: 5mm;
+    }
+
+    .side-block:last-child { margin-bottom: 0; }
+
+    .side-title {
+      margin: 0 0 2.2mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1px solid var(--line);
+      font-size: 9pt;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .skill {
+      margin-bottom: 2.6mm;
+    }
+
+    .skill:last-child { margin-bottom: 0; }
+
+    .skill strong,
+    .simple-entry strong {
+      display: block;
+      margin-bottom: 0.55mm;
+      font-size: 7.55pt;
+      line-height: 1.3;
+    }
+
+    .skill p,
+    .simple-entry p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 7.05pt;
+      line-height: 1.46;
+    }
+
+    .simple-entry {
+      margin-bottom: 2.8mm;
+    }
+
+    .simple-entry:last-child { margin-bottom: 0; }
+
+    .simple-date {
+      display: block;
+      margin-bottom: 0.7mm;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 6.2pt;
+      font-weight: 700;
+    }
+
+    .cert-list {
+      display: grid;
+      gap: 1.6mm;
+    }
+
+    .cert {
+      display: flex;
+      justify-content: space-between;
+      gap: 2mm;
+      font-size: 7.1pt;
+      line-height: 1.35;
+    }
+
+    .cert span:last-child {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 6.1pt;
+      white-space: nowrap;
+    }
+
+    .link-list {
+      display: grid;
+      gap: 1.6mm;
+      font-size: 7pt;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.2mm;
+    }
+
+    .principle {
+      padding: 2.6mm 2.8mm;
+      background: var(--accent-soft);
+      border-top: 0.8mm solid var(--accent);
+      break-inside: avoid;
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 1mm;
+      font-size: 7.5pt;
+      line-height: 1.25;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 6.8pt;
+      line-height: 1.45;
+    }
+
+    .competency {
+      margin-bottom: 2.6mm;
+    }
+
+    .competency:last-child { margin-bottom: 0; }
+
+    .competency strong {
+      display: block;
+      margin-bottom: 0.7mm;
+      font-size: 7.45pt;
+      line-height: 1.3;
+    }
+
+    .competency p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 6.95pt;
+      line-height: 1.46;
+    }
+
+    .link-list a {
+      color: var(--accent);
+      border-bottom: 0.4px solid color-mix(in oklch, var(--accent), transparent 70%);
+    }
+
+    .print-note {
+      width: 210mm;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      body { padding: 0; }
+      .sheet {
+        width: 100%;
+        min-height: 0;
+        padding: 24px 20px;
+        box-shadow: none;
+      }
+      .resume-header {
+        grid-template-columns: minmax(0, 1fr) 76px;
+        gap: 18px;
+      }
+      .portrait {
+        width: 76px;
+        height: 94px;
+      }
+      .name { font-size: 32px; }
+      .resume-body { grid-template-columns: 1fr; }
+      .side {
+        padding: 0;
+        border-left: 0;
+      }
+      .print-note { width: auto; padding: 0 20px 20px; }
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        background: #fff;
+      }
+      body { padding: 0; }
+      .sheet {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+      }
+      .resume-header {
+        grid-template-columns: minmax(0, 1fr) 25mm;
+        gap: 7mm;
+      }
+      .portrait {
+        width: 25mm;
+        height: 31mm;
+      }
+      .name { font-size: 25pt; }
+      .resume-body {
+        grid-template-columns: minmax(0, 1fr) 55mm;
+        gap: 7mm;
+      }
+      .side {
+        padding-left: 5mm;
+        border-left: 1px solid var(--line);
+      }
+      .print-note { display: none; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet" data-od-id="resume-sheet">
+    <header class="resume-header" data-od-id="resume-header">
+      <div>
+        <h1 class="name" data-od-id="resume-name">김효준</h1>
+        <p class="role">DATA ANALYST · 데이터 분석가</p>
+        <div class="contact" data-od-id="resume-contact">
+          <span>경기도 용인시</span>
+          <a href="tel:01072217507">010-7221-7507</a>
+          <a href="mailto:gywns7507@naver.com">gywns7507@naver.com</a>
+          <a href="https://github.com/gywns7507">github.com/gywns7507</a>
+          <a href="https://public-wine-eta.vercel.app">public-wine-eta.vercel.app</a>
+        </div>
+      </div>
+      <img class="portrait" src="assets/profile-photo.png" alt="김효준 증명사진" data-od-id="resume-photo">
+    </header>
+
+    <p class="summary" data-od-id="profile-summary">
+      3년간 약 400만 건의 공공 데이터 품질과 구조를 관리한 경험을 바탕으로,
+      Python·SQL·머신러닝·대시보드를 활용해 분석 결과를 의사결정 가능한 산출물로 연결하는 주니어 데이터 분석가입니다.
+    </p>
+
+    <main class="resume-body">
+      <div class="main-column">
+        <section class="section" data-od-id="experience-section">
+          <h2 class="section-title">경력</h2>
+          <article class="entry">
+            <div class="entry-head">
+              <h3>(주)아프로시스 · 주임</h3>
+              <span class="period">2021.10 - 2024.11</span>
+            </div>
+            <ul>
+              <li>국토교통부·환경부 소관 국유재산 데이터 약 <span class="metric">400만 건</span>을 정제하고 DB화했습니다.</li>
+              <li>스키마 비교를 거쳐 공통 키·매핑 규칙을 재정의하고 분석 가능한 통합 테이블과 조회 체계를 설계했습니다.</li>
+              <li>전월 대비 증감과 기획재정부 데이터 정합성을 비교해 데이터 품질을 검증했습니다.</li>
+              <li>국토교통부·환경부 산하기관 및 전국 지자체 담당자와 데이터 기준과 품질 이슈를 조율했습니다.</li>
+              <li>매뉴얼과 검증 절차를 표준화해 연말 결산 처리 기간을 <span class="metric">2개월 → 1개월</span>로 단축했습니다.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section" data-od-id="projects-section">
+          <h2 class="section-title">대표 프로젝트</h2>
+
+          <article class="entry" data-od-id="project-commercial">
+            <div class="entry-head">
+              <h3><a href="https://public-wine-eta.vercel.app/project-seoul-commercial.html">서울시 상권 매출 진단 및 창업 가이드</a> <span class="project-type">개인</span></h3>
+              <span class="period">2026.05</span>
+            </div>
+            <ul>
+              <li>서울시 상권분석서비스 5개 테이블을 결합해 <span class="metric">2021Q1 - 2026Q1</span> 패널 데이터를 구성했습니다.</li>
+              <li>XGBoost와 SHAP으로 매출 수준·성장 가능성·주요 요인을 분석하고 Streamlit 7개 탭으로 구현했습니다.</li>
+              <li>2026Q1 hold-out 기준 <span class="metric">R² 0.923</span>, 기준선 대비 <span class="metric">MAE 11.0% 개선</span>을 확인했습니다.</li>
+            </ul>
+          </article>
+
+          <article class="entry" data-od-id="project-marketing">
+            <div class="entry-head">
+              <h3><a href="https://github.com/gywns7507/sparta_hackathon">콘텐츠 마케팅 성과 진단 자동화</a> <span class="project-type">개인</span></h3>
+              <span class="period">2026.07</span>
+            </div>
+            <ul>
+              <li>과거 콘텐츠 <span class="metric">69건</span>의 CTR 패턴을 분석해 신규 콘텐츠 5건의 예상 성과 범위와 유사 사례를 제시했습니다.</li>
+              <li>ANOVA·Welch t-test와 leave-one-out 백테스트로 변수를 검증해 예측 구간 폭을 <span class="metric">22% 개선</span>했습니다.</li>
+              <li>분석·인사이트·개선안 생성을 Python 파이프라인으로 자동화하고 Streamlit으로 배포했습니다.</li>
+            </ul>
+          </article>
+
+          <article class="entry" data-od-id="project-education">
+            <div class="entry-head">
+              <h3><a href="https://public-wine-eta.vercel.app/project-online-education.html">온라인 교육 플랫폼 이탈률·수료율 분석</a> <span class="project-type">5인 팀</span></h3>
+              <span class="period">2026.03</span>
+            </div>
+            <ul>
+              <li>edX 학습자 <span class="metric">637,242명</span>의 퍼널 EDA를 담당해 열람→탐색 구간의 <span class="metric">약 90% 이탈</span>을 규명했습니다.</li>
+              <li>결과성 변수를 제외해 누수를 방지하고 nevents·ndays_act를 핵심 수료 영향 변수로 도출했습니다.</li>
+              <li>플랫폼 운영자와 콘텐츠 제작자 관점의 Tableau 대시보드를 분리해 전달했습니다.</li>
+            </ul>
+          </article>
+
+          <article class="entry" data-od-id="project-mlb">
+            <div class="entry-head">
+              <h3><a href="https://public-wine-eta.vercel.app/project-mlb-report.html">MLB Texas Rangers 2025 Report</a> <span class="project-type">4인 팀</span></h3>
+              <span class="period">2026.04 - 05</span>
+            </div>
+            <ul>
+              <li>피타고리안 기대 승수 <span class="metric">90.1승</span>과 실제 <span class="metric">81승</span>의 <span class="metric">-9.1승</span> 괴리를 분석했습니다.</li>
+              <li>EDA, XGBoost, SHAP, Markov Chain, Monte Carlo Simulation으로 원인과 개선 시나리오를 검증했습니다.</li>
+              <li>팀 서기와 EDA, ML 모델링, Tableau 대시보드 제작을 담당했습니다.</li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <aside class="side" data-od-id="resume-sidebar">
+        <section class="side-block" data-od-id="skills-section">
+          <h2 class="side-title">핵심 기술</h2>
+          <div class="skill">
+            <strong>Python 분석</strong>
+            <p>Pandas, NumPy, Matplotlib, Seaborn, 통계 검정, EDA</p>
+          </div>
+          <div class="skill">
+            <strong>SQL &amp; DB</strong>
+            <p>Oracle, PostgreSQL, DDL/DML, JOIN, CTE, 대용량 데이터 정제</p>
+          </div>
+          <div class="skill">
+            <strong>Machine Learning</strong>
+            <p>XGBoost, CatBoost, SHAP, Optuna, 생존 분석</p>
+          </div>
+          <div class="skill">
+            <strong>Dashboard</strong>
+            <p>Tableau, Streamlit, KPI·퍼널·추천·성과 리포트</p>
+          </div>
+        </section>
+
+        <section class="side-block" data-od-id="education-section">
+          <h2 class="side-title">교육</h2>
+          <div class="simple-entry">
+            <span class="simple-date">2025.12 - 2026.05</span>
+            <strong>KDT 실무형 데이터 분석가 양성과정 11회차 · 수료</strong>
+            <p>SQL, Python, 통계, ML, Tableau, Streamlit 분석 웹앱</p>
+          </div>
+          <div class="simple-entry">
+            <span class="simple-date">2016.02 - 2022.02</span>
+            <strong>백석대학교 인공지능제어학과</strong>
+            <p>학점 3.9 / 4.5</p>
+          </div>
+        </section>
+
+        <section class="side-block" data-od-id="certifications-section">
+          <h2 class="side-title">자격증</h2>
+          <div class="cert-list">
+            <div class="cert"><span>빅데이터분석기사</span><span>2025.12</span></div>
+            <div class="cert"><span>정보처리기사</span><span>2021.06</span></div>
+            <div class="cert"><span>SQLD</span><span>2020.12</span></div>
+            <div class="cert"><span>ADSP</span><span>2020.09</span></div>
+          </div>
+        </section>
+
+        <section class="side-block" data-od-id="competencies-section">
+          <h2 class="side-title">업무 역량</h2>
+          <div class="competency">
+            <strong>데이터 품질 관리</strong>
+            <p>대용량 데이터의 형식·기준·정합성을 점검하고 반복 가능한 검증 절차로 정리합니다.</p>
+          </div>
+          <div class="competency">
+            <strong>이해관계자 소통</strong>
+            <p>기관과 실무 담당자의 요구를 데이터 기준과 조회 구조로 구체화해 합의를 이끌어냅니다.</p>
+          </div>
+          <div class="competency">
+            <strong>팀 프로젝트 협업</strong>
+            <p>EDA, 모델링, 대시보드 역할을 맡고 분석 수치와 산출물을 교차 검토합니다.</p>
+          </div>
+        </section>
+
+        <section class="side-block" data-od-id="links-section">
+          <h2 class="side-title">링크</h2>
+          <div class="link-list">
+            <a href="https://public-wine-eta.vercel.app">포트폴리오</a>
+            <a href="https://github.com/gywns7507">GitHub</a>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </article>
+
+  <p class="print-note">브라우저에서 인쇄 → PDF로 저장을 선택하면 A4 이력서로 출력됩니다.</p>
+</body>
+</html>
